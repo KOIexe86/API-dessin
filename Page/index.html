@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>API Dessins</title>
+        <meta name="description" content="Ajouter, modifier, supprimer des dessins">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header>
+            <div class="title">
+                <img src="logo.png" width="75px" height="75px">
+                <h1>API de dessin</h1>
+            </div>
+        </header>
+        <div class="Page-container">
+        <div class="Page-content">
+            <div class="Page-title"><h2>Gestionnaire de dessin</h2></div>
+
+            <div class="Page-selector-container">
+                <div class="Page-selector-content">
+                    <div class="Page-selector clicked" id="Add-Page-selector" onclick="ChangePage('Add-page', 'Add-Page-selector')"><h2>Ajouter un dessin</h2></div>
+                    <div class="Page-selector not-clicked" id="Mod-Page-selector" onclick="ChangePage('Mod-page', 'Mod-Page-selector')"><h2>Modifier un dessin</h2></div>
+                    <div class="Page-selector not-clicked" id="Del-Page-selector" onclick="ChangePage('Del-page', 'Del-Page-selector')"><h2>Suprimer un dessin</h2></div>
+                </div>
+            </div>
+
+            <div class="Add-page Page show" id="Add-page">
+                <div class="Page-form-title"><h3>Ajouter un dessin a la base de donnés</h3></div>
+
+                <form class="Add-form">
+                    <span class="Add-form-label">Titre du dessin *</span>
+                    <input class="Add-form-input Add-form-input-title" id="Add-form-input-title" placeholder="Nom du dessin">
+                    <span class="Add-form-label">Url du dessin *</span>
+                    <input class="Add-form-input Add-form-input-url" id="Add-form-input-url" placeholder="Url du dessin">
+                    <span class="Add-form-label">Description du dessin</span>
+                    <input class="Add-form-input Add-form-input-description" id="Add-form-input-description" placeholder="description du dessin">
+                    <span class="Add-form-label">Category du dessin</span>
+                    <input class="Add-form-input Add-form-input-category" id="Add-form-input-category" placeholder="Category du dessin">
+                </form>
+
+                <button class="Add-form-button form-button" id="Add-form-button">Ajouter le dessin</button>
+            </div>
+            
+            <div class="Mod-page Page hide" id="Mod-page">
+                <div class="Page-form-title"><h3>Modifier un dessin dans la base de donnés</h3></div>
+
+                <form class="Mod-form">
+                    <span class="Mod-form-label">Id du dessin *</span>
+                    <input class="Mod-form-input Mod-form-input-id" id="Mod-form-input-id" placeholder="Id du dessin">
+                    <span class="Mod-form-label">Titre du dessin *</span>
+                    <input class="Mod-form-input Mod-form-input-title" id="Mod-form-input-title" placeholder="Nom du dessin">
+                    <span class="Mod-form-label">Url du dessin *</span>
+                    <input class="Mod-form-input Mod-form-input-url" id="Mod-form-input-url" placeholder="Url du dessin">
+                    <span class="Mod-form-label">Description du dessin</span>
+                    <input class="Mod-form-input Mod-form-input-description" id="Mod-form-input-description" placeholder="description du dessin">
+                    <span class="Mod-form-label">Category du dessin</span>
+                    <input class="Mod-form-input Mod-form-input-category" id="Mod-form-input-category" placeholder="Category du dessin">
+                </form>
+
+                <button class="Mod-form-button form-button" id="Mod-form-button">Modifier le dessin</button>
+            </div>
+
+            <div class="Del-page Page hide" id="Del-page">
+                <div class="Page-form-title"><h3>Supprimer un dessin de la base de donnés</h3></div>
+
+                <form class="Del-form">
+                    <span class="Del-form-label">Id du dessin *</span>
+                    <input class="Del-form-input Del-form-input-id" id="Del-form-input-id" placeholder="Id du dessin">
+                </form>
+
+                <button class="Del-form-button form-button" id="Del-form-button">Supprimer le dessin</button>
+            </div>
+
+            <div class="API_response" id="API_response"></div>
+        </div>
+        </div>
+        <script src="main.js"></script>
+    </body>
+</html>

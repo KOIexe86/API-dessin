@@ -12,7 +12,7 @@ DB_PATH = "data/DataBase.db" # Le fichier sera stocké dans le volume
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -90,7 +90,7 @@ def fetchDB(start_item_id: int, end_item_id: int):
 
 
 # Route du put, on modifie un dessin de l'api
-@app.put("/dessins/put/")
+@app.put("/dessins/put/{dessin_id}")
 def modDB(dessin_id: int, infos: DessinsForm):
 
     with sqlite3.connect(DB_PATH) as conn:
@@ -114,3 +114,21 @@ def modDB(dessin_id: int, infos: DessinsForm):
         
         conn.commit()
     return [{"status": "success", "message": f"Le dessin ID {dessin_id} ('{infos.titre}') a bien été mis à jour"}]
+
+@app.delete("/dessins/delete/{dessin_id}")
+def delDB(dessin_id: int):
+
+    with sqlite3.connect(DB_PATH) as conn:
+        cursor = conn.cursor()
+
+        cursor.execute(f"SELECT id FROM dessins WHERE id = {dessin_id}")
+        existe = cursor.fetchone()
+
+        if not existe:
+            return [{"status": "error", "message": f"Le dessin avec l'id {dessin_id} n'existe pas"}]
+
+        # On suprime le dessin de la table SQLite
+        cursor.execute("DELETE FROM dessins WHERE id = ?", (dessin_id,))
+        
+        conn.commit()
+    return [{"status": "success", "message": f"Le dessin ID {dessin_id} a bien suprimé"}]
